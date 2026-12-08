@@ -11,12 +11,13 @@ cp -avf "/ctx/system_files"/. /
 rpm --import https://packages.microsoft.com/keys/microsoft.asc &&
 echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
 
-dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:TheLocehiliosan:yadm/Fedora_Rawhide/home:TheLocehiliosan:yadm.repo
+sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo
 
 dnf copr enable -y avengemedia/dms
 dnf copr enable -y avengemedia/danklinux
 dnf copr enable -y scottames/ghostty
 dnf copr enable -y scottames/awww
+dnf copr enable -y antros/yadm 
 
 
 dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
@@ -41,7 +42,10 @@ dnf install -y --skip-unavailable \
     tailscale \
     noctalia \
     noctalia-greeter \
-    greetd
+    greetd \
+    mullvad-vpn \
+    gnome-keyring \
+    gnome-keyring-pam
 
 dnf remove -y \
     waybar \
