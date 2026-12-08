@@ -1,5 +1,4 @@
-rm -rf /opt
-mkdir -p /opt
+sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo
 
 dnf install -y --skip-unavailable mullvad-vpn tailscale
 
