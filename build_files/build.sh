@@ -13,39 +13,16 @@ echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com
 
 sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo
 
-dnf copr enable -y avengemedia/dms
-dnf copr enable -y avengemedia/danklinux
-dnf copr enable -y scottames/ghostty
 dnf copr enable -y scottames/awww
 dnf copr enable -y antros/yadm 
-
 
 dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
 
 dnf install -y --skip-unavailable \
-    ghostty \
-    matugen \
-    nautilus \
-    greetd \
     zsh \
-    niri \
-    firefox \
     yadm \
-    code \
     helix \
-    adw-gtk3-theme \
-    awww \
-    powerline-fonts \
     dotnet-sdk-10.0 \
-    kf6-kimageformats \
-    gnome-keyring \
-    tailscale \
-    noctalia \
-    noctalia-greeter \
-    greetd \
-    mullvad-vpn \
-    gnome-keyring \
-    gnome-keyring-pam
 
 dnf remove -y \
     waybar \
@@ -53,9 +30,10 @@ dnf remove -y \
     rofi \
     pipewire-config-raop
 
-# groupadd -f audio
-# groupadd -f video
-# groupadd -f input
+source ./desktop.sh
+source ./gui_apps.sh
+source ./networking.sh
+
 groupadd -f greeter
 
 # Create default account
@@ -76,3 +54,7 @@ chown -R logan:logan /var/home/logan/.config
 
 # System services
 systemctl --root=/ enable greetd.service
+
+# Ensure keyring is set up properly
+authselect enable-feature with-pam-gnome-keyring
+authselect apply-changes
