@@ -32,6 +32,8 @@ dnf remove -y \
     rofi \
     pipewire-config-raop
 
+cd /ctx
+
 source ./desktop.sh
 source ./gui_apps.sh
 source ./networking.sh
